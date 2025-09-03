@@ -1,0 +1,15 @@
+const url = 'https://open-censor-api-private.vercel.app/predict';
+
+async function check(text) {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text })
+  });
+  const { data } = await res.json();
+  const [score, label] = data;
+  return { score, label };
+}
+
+const { score, label } = await check('שלום');
+console.log(score, label);
